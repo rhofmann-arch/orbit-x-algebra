@@ -35,7 +35,7 @@ var Box = (function () {
   }
 
   // ---------- Playing ----------
-  // o: {eq, title, back (button), head() (html above the board), next (html once solved), say, solved()}
+  // o: {eq, title, back (button), head() (html above the board), next (html once solved), say, solved(), teach}
   function play(app, o) {
     const p = parse(o.eq), X = `<span class="v">${p.v}</span>`;
     // ----- written pieces -----
@@ -265,6 +265,39 @@ var Box = (function () {
       }
     }
 
+    // ----- the teaching hand -----
+    // The next move, and whether it's new in this lesson or something to show only if they're stuck.
+    const NEW = { root: ['root'], group: ['root', 'shift'], box: ['box'], corner: ['corner'], times: [] };
+    function nextMove() {
+      const s = st, N = sum(s.rs), C = k => app.querySelector(`[data-card][aria-label="${k}"]`), P = k => app.querySelector(`[data-spot][aria-label="${k}"]`), fill = () => app.querySelector('.qbay .fill');
+      const bay = i => { const r = app.querySelectorAll('.qbay')[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .8 }; };
+      const go = (power, from, to, note) => ({ power, from: C(from), to, note });
+      if (s.ph === 'rows') {
+        const i = s.rows.findIndex(r => !finished(r)), r = s.rows[i];
+        if (!r) return null;
+        if (!r.gone) return { ...go('shift', 'q:' + i, bay(i * 2 + 1), 'Drag it through the wall'), becomes: num(-st.q) };
+        if (r.vals.length > 1) return go('combine', `v:${i}:1`, P(`v:${i}:0`), 'Drag the numbers together');
+        return go('divide', 'f:' + s.r, fill() || P(`dv:${i}:L`), 'Drag it underneath to divide');
+      }
+      if (s.pend) return go('fill', 'f:' + s.pend.f, fill(), 'Fill every empty spot');
+      if (s.rs.length > 1 && !(s.ph === 'box' && !(s.b.cor && s.b.right))) return go('combine', 't:r1', P('mul:r0'), 'Drag the numbers together');
+      if (s.ph === 'sq' || (s.ph === 'eq' && !s.B && !s.C && isSquare(s.A) && N >= 0)) return go('root', 'root', s.root.L ? fill() : app.querySelector('.qbay > *'), s.root.L ? 'Now the other side' : 'Drag √ on to undo the square');
+      if (s.ph === 'eq') {
+        if (!s.B) return null;
+        const odd = !isSquare(s.A) ? s.A : (s.B / 2) % root(s.A) ? 4 : 0;
+        return odd ? go('times', 'f:' + odd, P('mul:x2'), `Try multiplying every term by ${odd}`) : go('box', 'box', bay(0), 'Drag the box onto this side');
+      }
+      const b = s.b;
+      if (!b.x2) return go('box', 't:x2', P('cell:0'), 'Drag the square to the first corner');
+      if (!b.x) return go('box', 't:x', P('cell:1'), 'Drop it here to split it in half');
+      if (!b.lab[0]) return go('box', 'ex:' + s.r, P('lab:0'), 'What times itself makes that corner?');
+      if (!b.lab[1]) return go('box', 'en:' + s.q, P('lab:1'), 'What fits the rest of the edge?');
+      if (b.cor && b.right) return { power: 'box', tap: app.querySelector('.qbox.full'), note: 'Tap to write it as a square' };
+      if (s.C) return s.C === s.q ** 2 ? go('box', 't:c', P('cell:3'), 'It fits the last corner!') : { ...go('corner', 't:c', bay(1), 'It doesn’t fit the corner. Drag it across'), becomes: num(-s.C) };
+      return go('corner', 'n:' + s.q ** 2, fill() || P('cell:3'), b.cor ? 'Now the same on this side' : 'This one completes the square');
+    }
+    const lesson = () => { const m = o.teach && !isWon() ? nextMove() : null; return m && { ...m, slow: !NEW[o.teach].includes(m.power) }; };
+
     // ----- screen -----
     function draw() {
       cards = []; spots = [];
@@ -282,6 +315,7 @@ var Box = (function () {
           ${won ? '' : `<div class="tray">${tr}</div>`}</div>${work ? paper() : ''}</div>`;
       const sheetEl = app.querySelector('.quadwork');
       if (sheetEl) sheetEl.scrollTop = sheetEl.scrollHeight;
+      Coach.show(lesson);
     }
     live = { draw, state: () => st };
     Bonus.show({ app, picked: () => picked,
@@ -307,6 +341,7 @@ var Box = (function () {
         draw();
       } });
     draw();
+    if (o.power) Coach.announce(o.power);
   }
   return { parse, play, redraw: () => live.draw(), state: () => live.state() };
 })();

@@ -19,29 +19,30 @@
   // The others are typed equations. pics: play them with pictures instead of numbers.
   // tray: a fixed tray (otherwise the tray offers whatever fits the puzzle).
   // flip: false means tray tiles can't be flipped yet. say: the hint shown at the start.
+  // teach: the new power this level's hand shows (see LESSONS).
   // extraLines: how many levels write out the "x + 0" and "1x" lines.
   const WORLDS = [
     { name: 'Making zeros', about: 'Solve by adding and subtracting', extraLines: 8, moves: { add: 1 }, sample: 'x + 3 = 8', levels: [
-      { L: ['x', 'star', '-star'], R: ['moon'], tray: [], say: 'Get {x} alone! Drag the star onto its antimatter twin to make a black hole. That’s a zero, so tap it away.' },
+      { teach: 'zero', L: ['x', 'star', '-star'], R: ['moon'], tray: [], say: 'Get {x} alone! Drag the star onto its antimatter twin to make a black hole. That’s a zero, so tap it away.' },
       { L: ['moon', 'x', '-moon'], R: ['comet', '-star', 'star'], tray: [], say: 'Opposites make zero. Clean up both sides.' },
-      { L: ['x', 'star'], R: ['moon'], tray: ['-star'], flip: false, say: 'Drag a tile up from the tray. Whatever you do to one side, do to the other.' },
+      { teach: 'add', L: ['x', 'star'], R: ['moon'], tray: ['-star'], flip: false, say: 'Drag a tile up from the tray. Whatever you do to one side, do to the other.' },
       { L: ['comet'], R: ['x', '-moon'], tray: ['moon'], flip: false, say: 'Which tile makes a zero with the one sharing {x}’s side?' },
-      { L: ['x', 'comet'], R: ['star'], tray: ['comet', 'star'], say: 'New power: tap a tray tile to flip it to its opposite.' },
+      { teach: 'flip', L: ['x', 'comet'], R: ['star'], tray: ['comet', 'star'], say: 'New power: tap a tray tile to flip it to its opposite.' },
       { L: ['star'], R: ['x', '-comet', 'moon'], tray: ['comet', 'moon'], say: 'Two tiles to clear this time.' },
-      { L: ['x', 2], R: [6], tray: [2, 6], say: 'Numbers work the same way. When {x} is alone, combine the numbers on the other side.' },
+      { teach: 'numbers', L: ['x', 2], R: [6], tray: [2, 6], say: 'Numbers work the same way. When {x} is alone, combine the numbers on the other side.' },
       { L: ['x', 3], R: [8], tray: [3, 8] },
       { L: ['x', -4], R: [6], tray: [4, 6] },
       { L: [12], R: ['x', 5], tray: [5, 12] },
       { L: [-6, 'd'], R: [9], tray: [6, 9], say: 'The variable can be any letter.' },
       { L: [14], R: ['n', -3, 5], tray: [2, 3, 5], say: 'Last one! There’s more than one good way to start.' }] },
     { name: 'Making ones', about: 'Solve by multiplying and dividing', extraLines: 8, flip: false, moves: { mul: 1 }, sample: '4x = 12', levels: [
-      { eq: '2x/2 = 3', pics: 1, tray: [], say: 'The same tile on top and bottom makes a one. Drag the bottom star up onto the top one, then tap the glowing 1 away.' },
-      { eq: '2x = 3', pics: 1, tray: [2], say: 'The star is multiplying {x}. To divide it away, drag a star underneath. Then every other tile needs one too.' },
-      { eq: 'x/2 = 3', pics: 1, tray: [2], say: 'Now the star is dividing {x}. To multiply, drag a star up beside {x}.' },
+      { teach: 'one', eq: '2x/2 = 3', pics: 1, tray: [], say: 'The same tile on top and bottom makes a one. Drag the bottom star up onto the top one, then tap the glowing 1 away.' },
+      { teach: 'divide', eq: '2x = 3', pics: 1, tray: [2], say: 'The star is multiplying {x}. To divide it away, drag a star underneath. Then every other tile needs one too.' },
+      { teach: 'multiply', eq: 'x/2 = 3', pics: 1, tray: [2], say: 'Now the star is dividing {x}. To multiply, drag a star up beside {x}.' },
       { eq: '3 = 2x', pics: 1, say: 'Beside a tile multiplies. Underneath divides. Which do you need?' },
       { eq: 'x/4 = 2', pics: 1 },
       { eq: '3x/2 = 5', pics: 1, say: 'Two tiles to undo this time.' },
-      { eq: '4x = 12', say: 'Numbers work the same way. Tap a stacked number to simplify it.' },
+      { teach: 'simplify', eq: '4x = 12', say: 'Numbers work the same way. Tap a stacked number to simplify it.' },
       { eq: 'x/3 = 5' },
       { eq: '5x = 35' },
       { eq: '18 = 6n' },
@@ -49,7 +50,7 @@
       { eq: '2x/3 = 8', say: 'Last one! Either tile can go first.' }] },
     { name: 'Two steps', about: 'Make zeros and ones together', extraLines: 4, moves: { add: 1, move: 1, mul: 1 }, sample: '2x + 3 = 11', levels: [
       { eq: '2x + 3 = 4', pics: 1, say: 'Drop a tile in open space to add it, beside a tile to multiply, or underneath to divide.' },
-      { eq: '5 = 2x - 3', pics: 1, say: 'New shortcut: drag a tile straight across to the other side. It turns into its opposite. Why does that work?' },
+      { teach: 'across', eq: '5 = 2x - 3', pics: 1, say: 'New power: drag a tile right through the wall to the other side. It turns into its opposite. Why does that work?' },
       { eq: 'x/2 + 3 = 5', pics: 1 },
       { eq: '2x + 3 = 11', say: 'When you divide, every tile on both sides gets divided. What if you make a zero first?' },
       { eq: '3x - 4 = 11' },
@@ -59,9 +60,9 @@
       { eq: '10 = 4 + 3n' },
       { eq: '6x - 7 = 23' },
       { eq: '2x/3 + 1 = 7' },
-      { eq: '3x + 5 + 2x = 25', say: 'Two {x} tiles on the same side can combine. Drag one onto the other.' }] },
+      { teach: 'like', eq: '3x + 5 + 2x = 25', say: 'Two {x} tiles on the same side can combine. Drag one onto the other.' }] },
     { name: 'Parentheses', about: 'Use the distributive property', extraLines: 2, moves: { add: 1, move: 1, mul: 1 }, sample: '3(x + 2) = 15', levels: [
-      { eq: '2(x + 3) = 4', pics: 1, say: 'The star multiplies everything in the parentheses. Divide it away, or tap the parentheses to distribute it.' },
+      { teach: 'distribute', eq: '2(x + 3) = 4', pics: 1, say: 'The star multiplies everything in the parentheses. Divide it away, or tap the parentheses to distribute it.' },
       { eq: '4 = 2(x - 3)', pics: 1, say: 'Solve it one way, then start over and try the other way.' },
       { eq: '3(x + 2) = 15', say: 'Tap the parentheses to distribute, or divide first. Both work!' },
       { eq: '2(x + 5) = 16' },
@@ -74,7 +75,7 @@
       { eq: '4(2x - 3) - 5 = 15' },
       { eq: '2(x + 3) + 3(x - 1) = 28', say: 'Last one! Distribute both, then combine.' }] },
     { name: 'Both sides', about: 'Variables on each side', extraLines: 2, moves: { add: 1, move: 1, mul: 1, addX: 1 }, sample: '5x + 2 = 2x + 14', levels: [
-      { eq: '2x = x + 3', pics: 1, say: 'There’s an {x} on both sides! Use an {x} tile to make a zero on one side.' },
+      { teach: 'bothX', eq: '2x = x + 3', pics: 1, say: 'There’s an {x} on both sides! Use an {x} tile to make a zero on one side.' },
       { eq: '4x + 2 = 3x + 5', pics: 1 },
       { eq: '2x = x + 7' },
       { eq: '5x = 3x + 8' },
@@ -87,7 +88,7 @@
       { eq: '3(x + 2) = x + 14' },
       { eq: '4(x - 1) = 2(x + 5)', say: 'Last one! Everything you know, all in one puzzle.' }] },
     { name: 'Like terms', about: 'Combine the variables, then solve', extraLines: 0, moves: { add: 1, move: 1, mul: 1, addX: 1 }, sample: '3x + 4 + 2x = 19', levels: [
-      { eq: '2x + 3x = 4', pics: 1, say: 'Both tiles have an {x}, so they’re like terms. Drag one onto the other and watch the numbers in front add.' },
+      { teach: 'like', eq: '2x + 3x = 4', pics: 1, say: 'Both tiles have an {x}, so they’re like terms. Drag one onto the other and watch the numbers in front add.' },
       { eq: '2x + 3x = 15' },
       { eq: '5x - 2x = 12', say: 'One of these is negative. What will the numbers in front add up to?' },
       { eq: 'x + 4x = 20', say: 'There’s no number in front of the first {x}. How many {x}’s is that?' },
@@ -100,7 +101,7 @@
       { eq: '7x - 4 - 2x = 3x + 8' },
       { eq: '5x + 3 + 2x = 4x + 12 + 2x', say: 'Last one! Tidy each side before you move anything across.' }] },
     { name: 'Variable underneath', about: 'Solve when the variable is in the denominator', extraLines: 0, moves: { add: 1, move: 1, mul: 1, addX: 1, overX: 1 }, sample: '12/x + 2 = 5', levels: [
-      { eq: '2/x = 3', pics: 1, say: '{x} is stuck underneath! Multiply every tile by {x} to get it out. Drag {x} from the tray up beside a tile.' },
+      { teach: 'freeX', eq: '2/x = 3', pics: 1, say: '{x} is stuck underneath! Multiply every tile by {x} to get it out. Drag {x} from the tray up beside a tile.' },
       { eq: '12/x = 3' },
       { eq: '6 = 30/x' },
       { eq: '20/n = 4' },
@@ -113,9 +114,9 @@
       { eq: '9/n - 1 = 3/n' },
       { eq: '20/x - 3 = 8/x + 1', say: 'Last one! Everything gets multiplied, even the numbers with nothing underneath.' }] },
     { name: 'Factoring', about: 'Factor out the variable, the opposite of distributing', extraLines: 0, moves: { add: 1, move: 1, mul: 1, addX: 1, factor: 1 }, sample: 'ax + bx = c', levels: [
-      { eq: '(ax + bx) = c', say: 'Both tiles in the parentheses have an {x}. Drag one {x} up to the empty spot, then drag the other {x} on top of it.' },
+      { teach: 'factor', eq: '(ax + bx) = c', say: 'Both tiles in the parentheses have an {x}. Drag one {x} up to the empty spot, then drag the other {x} on top of it.' },
       { eq: '(ax + 3x) = b', say: 'Factor out the {x}. Then divide by everything in the parentheses.' },
-      { eq: 'ax + bx = c', say: 'No parentheses this time. Drag the ( ) tile from the tray onto the side you want to factor.' },
+      { teach: 'wrap', eq: 'ax + bx = c', say: 'No parentheses this time. Drag the ( ) tile from the tray onto the side you want to factor.' },
       { eq: 'c = nx + 5x' },
       { eq: 'ax - bx = c', say: 'One term is negative. What will be left in the parentheses?' },
       { eq: 'ax + x = b', say: 'When you take {x} out of plain {x}, what’s left?' },
@@ -126,12 +127,12 @@
       { eq: 'ax + c = bx + d' },
       { eq: 'a(x + b) = cx', say: 'Last one! You’ll need to distribute before you can factor.' }] },
     { name: 'Canceling parentheses', about: 'Factor algebraic fractions so the parentheses cancel', extraLines: 0, moves: { add: 1, move: 1, mul: 1, addX: 1, factor: 1 }, sample: '(ax + bx)/(a + b) = c', levels: [
-      { eq: 'x(a + b)/(a + b) = c', say: 'The same parentheses on top and bottom make a one. Tap the tile to cancel them.' },
+      { teach: 'cancel', eq: 'x(a + b)/(a + b) = c', say: 'The same parentheses on top and bottom make a one. Tap the tile to cancel them.' },
       { eq: 'c = x(a - b)/(a - b)' },
       { eq: '5(x + 2)/(x + 2) + x = 12', say: 'What’s left after the parentheses cancel?' },
       { eq: 'x(x + 3)/(x + 3) = 7' },
       { eq: '(ax + bx)/(a + b) = c', say: 'These don’t match yet. Factor the top first.' },
-      { eq: '(3x + 6)/(x + 2) + x = 8', say: 'You can factor out a number too. 6 has a 3 hiding in it: drag the 3 up, then drag the 6 onto it.' },
+      { teach: 'factor', eq: '(3x + 6)/(x + 2) + x = 8', say: 'You can factor out a number too. 6 has a 3 hiding in it: drag the 3 up, then drag the 6 onto it.' },
       { eq: 'ax + bx = 4a + 4b', say: 'Factor both sides. What do you notice?' },
       { eq: 'ax - bx = 3a - 3b' },
       { eq: '(4x + 8)/(x + 2) + 2x = 10' },
@@ -140,27 +141,27 @@
       { eq: '(ax + bx)/(a + b) = (3c + 3d)/(c + d)', say: 'Last one! Factor both tops.' }] },
     // Played by box.js.
     { name: 'Completing the square', about: 'Use a box to solve quadratic equations', quad: 1, extraLines: 0, moves: {}, sample: 'x^2 + 6x + 9 = 49', levels: [
-      { eq: 'x^2 = 9', say: 'What times itself makes 9? Drag the √ onto both sides to undo the square.' },
+      { teach: 'root', eq: 'x^2 = 9', say: 'What times itself makes 9? Drag the √ onto both sides to undo the square.' },
       { eq: 'x^2 = 17', say: '17 isn’t a perfect square, but it still has two square roots.' },
       { eq: 'x^2 + 5 = 30' },
-      { eq: '(x + 2)^2 = 9', say: 'This time a whole group is being squared. The same move undoes it.' },
+      { teach: 'group', eq: '(x + 2)^2 = 9', say: 'This time a whole group is being squared. The same move undoes it.' },
       { eq: '(x - 3)^2 = 16' },
       { eq: '(x + 1)^2 = 5' },
-      { eq: 'x^2 + 6x + 9 = 49', say: 'It doesn’t look like a square yet. Drag the box onto the left side.' },
+      { teach: 'box', eq: 'x^2 + 6x + 9 = 49', say: 'It doesn’t look like a square yet. Drag the box onto the left side.' },
       { eq: 'x^2 + 12x + 36 = 100' },
       { eq: 'x^2 - 10x + 25 = 4' },
-      { eq: 'x^2 + 4x + 7 = 84', say: 'Make a box. Will every piece fit this time?' },
+      { teach: 'corner', eq: 'x^2 + 4x + 7 = 84', say: 'Make a box. Will every piece fit this time?' },
       { eq: 'x^2 - 20x + 105 = 5' },
       { eq: 'x^2 + 6x + 13 = 4', say: 'Watch the right side in this one.' },
-      { eq: 'x^2 + 3x + 1 = 5', say: 'Try making a box. What goes wrong with the middle term?' },
+      { teach: 'times', eq: 'x^2 + 3x + 1 = 5', say: 'Try making a box. What goes wrong with the middle term?' },
       { eq: 'x^2 - 3x = 12' },
       { eq: 'x^2 + 5x + 6 = 2' },
-      { eq: '3x^2 + 4x - 4 = 0', say: 'The first term isn’t a perfect square. What could you multiply by to make it one?' },
+      { teach: 'times', eq: '3x^2 + 4x - 4 = 0', say: 'The first term isn’t a perfect square. What could you multiply by to make it one?' },
       { eq: '3x^2 + 5x + 1 = 9', say: 'Two things are in the way here. Fix them one at a time.' },
       { eq: '2x^2 + x = 6', say: 'Last one! This works on every quadratic equation.' }] },
     // p: [percent, 100, part, whole]. q: a problem to set up first. labels: show what goes where.
     { name: 'Percent problems', about: 'Set up percent over 100 equals part over whole, then use cross products', bonus: 1, extraLines: 0, flip: false, moves: { mul: 1, cross: 1 }, levels: [
-      { p: [50, 100, 'x', 30], say: 'Cross products: drag the 100 across to multiply the top of the other side. Then drag the other bottom tile across too.' },
+      { teach: 'cross', p: [50, 100, 'x', 30], say: 'Cross products: drag the 100 across to multiply the top of the other side. Then drag the other bottom tile across too.' },
       { p: [25, 100, 'x', 48], say: 'Drag each bottom tile across to the other side.' },
       { p: [20, 100, 9, 'x'], say: 'This time {x} is on the bottom. It crosses the same way.' },
       { p: ['x', 100, 12, 48] },
@@ -175,6 +176,10 @@
       { p: [85, 100, 'x', 40], q: 'A quiz had 40 questions. Mia got 85% of them right. How many did Mia get right?', ans: 'Mia got 34 right.' },
       { p: ['x', 100, 16, 64], q: 'A jar holds 64 cookies, and 16 are chocolate chip. What percent are chocolate chip?', ans: '25% are chocolate chip.' }] }
   ];
+  // What the "New power" banner calls each one.
+  const POWERS = { zero: 'Make a zero', add: 'Add to both sides', flip: 'Flip a tile', numbers: 'Combine numbers', one: 'Make a one', divide: 'Divide', multiply: 'Multiply', simplify: 'Simplify',
+    across: 'Go through the wall', like: 'Combine like terms', distribute: 'Open the parentheses', bothX: 'Move a variable', freeX: 'Multiply by the variable', factor: 'Factor', wrap: 'Add parentheses', cancel: 'Cancel parentheses', cross: 'Cross products',
+    root: 'Square root', group: 'Undo a squared group', box: 'Build a box', corner: 'Fix the corner', times: 'Get ready for the box' };
   const title = w => (WORLDS[w].bonus ? WORLDS[w].name : 'World ' + (w + 1));
   const HINT = ['Get {x} alone.', 'Get {x} alone. What undoes the tile that’s with it?', 'Get {x} alone. What would you undo first?',
     'Get {x} alone. Distribute, or divide first?', 'Get all the {x} tiles onto one side.',
@@ -222,6 +227,7 @@
 
   function home() {
     g = null;
+    Coach.show(null);
     setWorld(1);
     app.innerHTML = `
       <div class="top"><h1>Orbit X</h1><button data-do="sandbox">Teacher sandbox</button></div>
@@ -234,6 +240,7 @@
   // One planet's levels.
   function visit(i) {
     g = null;
+    Coach.show(null);
     setWorld(i + 1);
     const w = placeInfo(i);
     app.innerHTML = `<div class="bar"><button data-do="home">All planets</button></div>
@@ -253,6 +260,7 @@
     if (!g.fixed) g.first = tilesFor(now(), true);
     draw();
     scrollTo(0, 0);
+    if (g.teach) Coach.announce(POWERS[g.teach]);
   }
   function worldOneTile(t) {
     if (typeof t === 'number') return E.term('n', t);
@@ -260,13 +268,13 @@
     return ART[name] ? E.term('p', t[0] === '-' ? -1 : 1, name) : E.term('x', 1, t);
   }
   function level(w, n) {
-    const v = WORLDS[w].levels[n], base = { mode: 'level', w, n, flip: v.flip !== false && WORLDS[w].flip !== false, say: v.say || HINT[w] };
+    const v = WORLDS[w].levels[n], base = { mode: 'level', w, n, flip: v.flip !== false && WORLDS[w].flip !== false, say: v.say || HINT[w], teach: v.teach };
     if (WORLDS[w].quad) {
       const last = n === WORLDS[w].levels.length - 1;
       g = null;
       setWorld(w + 1);
       scrollTo(0, 0);
-      return Box.play(app, { eq: v.eq, say: v.say, title: title(w) + ', level ' + (n + 1), back: `<button data-do="planet" data-w="${w}">Levels</button>`, solved: () => done.add(w + '-' + n),
+      return Box.play(app, { eq: v.eq, say: v.say, teach: v.teach, title: title(w) + ', level ' + (n + 1), back: `<button data-do="planet" data-w="${w}">Levels</button>`, solved: () => done.add(w + '-' + n), power: v.teach && POWERS[v.teach],
         next: last ? '<button class="go" data-do="home">All planets</button>' : `<button class="go" data-do="level" data-w="${w}" data-n="${n + 1}">Next level</button>` });
     }
     if (v.L) {
@@ -279,6 +287,7 @@
       const play = () => fresh({ ...base, hist: [E.start(L, R)], pos: { [a.id]: middle, [c.id]: middle }, say: v.say || HINT[w], ans: v.ans });
       if (!v.q) return play();
       g = null;
+      Coach.show(null);
       setWorld(w + 1);
       return Bonus.setup(app, { w, title: title(w) + ', level ' + (n + 1), ...v }, play);
     }
@@ -520,6 +529,7 @@
     app.querySelectorAll('.bay').forEach(b => {
       const w = b.clientWidth, h = b.clientHeight, els = [...b.querySelectorAll('.tile')], side = b.dataset.side;
       let best = null;
+      b.style.removeProperty('--tile');
       // Crowded side: shrink its tiles a step at a time until nothing overlaps.
       for (let size = g.size[side] || 1; size > .35; size -= .1) {
         g.size[side] = size;
@@ -563,7 +573,7 @@
     }
     return best;
   }
-  window.addEventListener('resize', () => { if (g) place(); });
+  window.addEventListener('resize', () => { if (g) { g.size = {}; place(); } });      // let shrunken tiles grow back
 
   // Short-lived effects drawn on top of the board.
   function effect(el, cls, at, from) {
@@ -641,6 +651,7 @@
       if (g.hooked === el.dataset.id) { el.classList.add('hooked'); g.hooked = null; g.seen.add(look); }
       if (!g.seen.has(look)) { el.classList.add('fresh'); g.seen.add(look); }
     });
+    Coach.show(g.mode === 'level' && g.teach && !won && !replaying ? lesson : null);
   }
   function sandboxBar() {
     return `<div class="sandbox"><div class="row worlds"><span>Moves from:</span>${WORLDS.map((w, i) => w.bonus ? '' :
@@ -649,6 +660,122 @@
       <form class="row" data-form="eq"><input id="eq" value="${esc(g.text)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Equation">
       <button class="go">Load puzzle</button>
       ${WORLDS[g.w].quad ? '' : `<button type="button" data-do="${g.pics ? 'nums' : 'pics'}">${g.pics ? 'Use numbers' : 'Use pictures'}</button>`}</form>`}${g.error ? `<p class="error" role="alert">${esc(g.error)}</p>` : ''}</div>`;
+  }
+
+  // ---------- Teaching a new power ----------
+  const tileEl = t => t && app.querySelector(`.bay .tile[data-id="${t.id}"]`);
+  const bayEl = side => app.querySelector(`.bay[data-side="${side}"]`);
+  const trayEl = test => { const n = tray().findIndex(i => test(i.t)); return n < 0 ? null : app.querySelector(`.tray [data-tray="${n}"]`); };
+  const away = side => (side === 'L' ? 'R' : 'L');
+  // The emptiest place on one side.
+  function openSpot(side) {
+    const r = bayEl(side).getBoundingClientRect(), tiles = [...bayEl(side).querySelectorAll('.tile')].map(el => el.getBoundingClientRect());
+    let best = null;
+    for (let i = 2; i <= 8; i++) for (let j = 2; j <= 8; j++) {
+      const x = r.left + r.width * i / 10, y = r.top + r.height * j / 10;
+      const room = Math.min(r.width / 3, ...tiles.map(q => Math.hypot(Math.max(q.left - x, 0, x - q.right), Math.max(q.top - y, 0, y - q.bottom)))) - Math.hypot(i - 5, j - 5);
+      if (!best || room > best.room) best = { x, y, room };
+    }
+    return best;
+  }
+  const beside = el => { const r = el.getBoundingClientRect(); return { x: r.left - 8, y: r.top + r.height * .3 }; };
+  const beneath = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom + 14 }; };
+  const pairOn = (st, test) => { for (const s of ['L', 'R']) for (const a of st[s]) for (const b of st[s]) if (a !== b && test(a, b)) return { a, b, s }; };
+  const termOn = (st, test) => { for (const s of ['L', 'R']) for (const t of st[s]) if (test(t, st[s], s)) return { t, s }; };
+
+  // Moves that can come up anywhere. Each gives the move to show and which power it belongs to.
+  function plainMove(st) {
+    const o = st.pend && st.pend.op;
+    if (o && o.type === 'add') return { power: 'other', from: trayEl(t => E.same(t, o.t)) || app.querySelector('.slot'), to: app.querySelector('.slot'), note: 'Now do the same thing to this side' };
+    if (o && (o.type === 'mul' || o.type === 'div')) return { power: 'other', from: trayEl(t => E.same(t, o.t)), to: app.querySelector('.bay .fill'), note: 'Fill every empty spot' };
+    if (o) return null;
+    const zero = termOn(st, (t, side) => E.isZero(t) && side.length > 1);
+    if (zero) return { power: 'clear', tap: tileEl(zero.t), note: 'Tap to clear the zero' };
+    const one = termOn(st, t => t.one);
+    if (one) return { power: 'clearOne', tap: tileEl(one.t).querySelector('.one'), note: 'Tap to clear the 1' };
+    const twins = pairOn(st, (a, b) => !E.isZero(a) && E.opposite(a, b));
+    if (twins) return { power: 'twins', from: tileEl(E.negative(twins.a) ? twins.b : twins.a), to: tileEl(E.negative(twins.a) ? twins.a : twins.b), note: 'Drag opposites together' };
+    const stacked = g.hist.length > 1 && termOn(st, t => E.reducible(t));
+    if (stacked) return { power: 'simplify', tap: tileEl(stacked.t), note: 'Tap to simplify' };
+    const like = pairOn(st, (a, b) => !E.isZero(a) && !E.isZero(b) && E.canCombine(a, b));
+    if (like) return { power: 'like', from: tileEl(like.b), to: tileEl(like.a), note: E.hasVar(like.a) ? 'Drag like terms together' : 'Drag the numbers together' };
+    return undo(st);
+  }
+  // Nothing to tidy: undo whatever is still with the variable.
+  function undo(st) {
+    const can = WORLDS[g.w].moves, home = termOn(st, E.hasVar), both = ['L', 'R'].every(s => st[s].some(E.hasVar));
+    const over = can.overX && termOn(st, t => E.xs(t.d)), extra = termOn(st, (t, side) => !E.hasVar(t) && side.some(E.hasVar));
+    if (extra && can.move && !both) return { power: 'through', ...through(extra, 'Drag it through the wall') };
+    if (extra && can.add) {
+      const twin = trayEl(t => E.opposite(t, extra.t)), flat = trayEl(t => E.same(t, extra.t));
+      return twin ? { power: 'add', from: twin, to: openSpot(extra.s), note: 'Drag up the opposite tile' } : { power: 'flip', tap: flat, note: 'Tap to flip it to its opposite' };
+    }
+    if (over) return { power: 'freeX', from: trayEl(t => t.k === 'x'), to: beside(tileEl(over.t)), note: 'Multiply by {x}' };
+    if (both && can.move) { const f = termOn(st, (t, side) => E.hasVar(t) && side.length > 1) || home; return { power: 'through', ...through(f, 'Drag it through the wall') }; }
+    if (!home || st[home.s].length > 1 || !can.mul) return null;
+    const t = home.t, by = list => trayEl(u => list.some(f => E.same(u, E.abs(f))));
+    if (t.d.length) return { power: 'multiply', from: by(t.d), to: beside(tileEl(t)), note: 'Drag it beside to multiply' };
+    if (t.m.length) return { power: 'divide', from: by(t.m), to: beneath(tileEl(t)), note: 'Drag it underneath to divide' };
+    return null;
+  }
+  // The powers whose moves are shown right away in each lesson, and the lesson's own first move.
+  const start = st => !st.pend && g.hist.length === 1;
+  const LESSONS = {
+    zero: { now: ['twins', 'clear'], says: 'Get me alone!' },
+    add: { now: ['other'], move: st => start(st) && { from: trayEl(() => true), to: openSpot(termOn(st, E.hasVar).s), note: 'Drag a tile up to add it' } },
+    flip: { now: [], move: st => {
+      if (!start(st)) return null;
+      const home = termOn(st, E.hasVar).s, target = st[home].find(t => !E.hasVar(t)), twin = trayEl(t => E.opposite(t, target));
+      return twin ? { from: twin, to: openSpot(home), note: 'Now it’s the opposite. Drag it up!' } : { tap: trayEl(t => E.same(t, E.abs(target))), note: 'Tap to flip it to its opposite' };
+    } },
+    numbers: { now: ['like'] },
+    one: { now: ['clearOne'], move: st => {
+      const f = start(st) && termOn(st, t => t.d.length), el = f && tileEl(f.t);
+      return el && { from: el.querySelector('[data-den]'), to: el.querySelector('.stack > .line'), note: 'Drag the bottom tile onto its match' };
+    } },
+    divide: { now: ['other'], move: st => start(st) && { from: trayEl(() => true), to: beneath(tileEl(termOn(st, E.hasVar).t)), note: 'Drag it underneath to divide' } },
+    multiply: { now: ['other'], move: st => start(st) && { from: trayEl(() => true), to: beside(tileEl(termOn(st, E.hasVar).t)), note: 'Drag it beside to multiply' } },
+    simplify: { now: ['simplify'] },
+    across: { now: [], move: st => {
+      const f = start(st) && termOn(st, (t, side) => !E.hasVar(t) && side.some(E.hasVar));
+      return f && through(f, 'Drag it through the wall. It flips to its opposite!');
+    } },
+    like: { now: ['like'] },
+    distribute: { now: [], move: st => { const f = start(st) && termOn(st, t => t.k === 'g'); return f && { tap: tileEl(f.t), note: 'Tap to multiply everything inside' }; } },
+    bothX: { now: ['like', 'twins'], move: st => {
+      const f = start(st) && termOn(st, (t, side) => E.hasVar(t) && side.length > 1);
+      return f && through(f, 'Drag {x} through the wall too');
+    } },
+    freeX: { now: ['other', 'simplify'], move: st => {
+      const f = start(st) && termOn(st, t => E.xs(t.d));
+      return f && { from: trayEl(t => t.k === 'x'), to: beside(tileEl(f.t)), note: 'Drag {x} beside to multiply by it' };
+    } },
+    factor: { now: [], move: st => {
+      const f = termOn(st, t => t.k === 'g' && !t.one && (t.out || (E.common(t) && !t.m.length))), el = f && tileEl(f.t), up = el && el.querySelector('.lifted');
+      if (up && !st.pend) {                                // the shared tile, up to the empty spot
+        const works = f.t.items.flatMap(i => [...i.m, i].map((p, n) => [i, n, E.abs(n < i.m.length ? p : { ...i, m: [], d: [] })])).find(([i, , p]) => !E.takeOut(st, f.s, f.t.id, i.id, p).err);
+        return works && { from: el.querySelector(`[data-fac="${works[0].id}:${works[1]}"]`), to: up, note: 'Both share this. Drag it up here' };
+      }
+      if (up) return { from: el.querySelector('.glow'), to: up, note: 'Drop its match on top' };
+      const done = !st.pend && termOn(st, t => t.k === 'g' && t.m.length && !t.d.length);
+      return done && { from: trayEl(t => t.k === 'g'), to: beneath(tileEl(done.t)), note: 'Divide by the parentheses' };
+    } },
+    wrap: { now: [], move: st => { const f = start(st) && pairOn(st, (a, b) => E.hasVar(a) && E.hasVar(b)); return !f ? LESSONS.factor.move(st) : { from: app.querySelector('.tray .wrapper'), to: Coach.middle(bayEl(f.s)), note: 'Drag parentheses onto this side' }; } },
+    cancel: { now: [], move: st => { const f = start(st) && termOn(st, t => t.k === 'g' && t.d.length); return f && { tap: tileEl(f.t), note: 'Tap to cancel the matching parentheses' }; } },
+    cross: { now: ['simplify'], move: st => {
+      const f = (start(st) || (st.pend && st.pend.op.type === 'cross')) && termOn(st, t => E.under(t).length), el = f && tileEl(f.t);
+      return el && { from: el.querySelector('[data-den]'), to: tileEl(st[away(f.s)][0]), note: st.pend ? 'Now the other bottom tile' : 'Drag the bottom tile across' };
+    } }
+  };
+  const through = (f, note) => ({ from: tileEl(f.t), to: openSpot(away(f.s)), note, becomes: tile(E.neg(E.canon(f.t)), '') });
+  function lesson() {
+    if (!g || !g.teach) return null;
+    const st = now(), l = LESSONS[g.teach], first = l.move && l.move(st);
+    let m = first;
+    if (!m) { m = plainMove(st); if (m) m.slow = !l.now.includes(m.power); }
+    if (!m || !(m.tap || (m.from && m.to))) return null;
+    const x = l.says && start(st) && tileEl(termOn(st, E.hasVar).t);
+    return { ...m, note: m.note.replace(/{x}/g, letter()), says: x && { el: x, text: l.says } };
   }
 
   // ---------- Moves ----------
