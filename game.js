@@ -49,8 +49,8 @@
       { eq: '7 = y/4' },
       { eq: '2x/3 = 8', say: 'Last one! Either tile can go first.' }] },
     { name: 'Two steps', about: 'Make zeros and ones together', extraLines: 4, moves: { add: 1, move: 1, mul: 1 }, sample: '2x + 3 = 11', levels: [
-      { eq: '2x + 3 = 4', pics: 1, say: 'Drop a tile in open space to add it, beside a tile to multiply, or underneath to divide.' },
-      { teach: 'across', eq: '5 = 2x - 3', pics: 1, say: 'New power: drag a tile right through the wall to the other side. It turns into its opposite. Why does that work?' },
+      { teach: 'across', eq: '2x + 3 = 4', pics: 1, say: 'New power: drag a tile right through the wall to the other side. It turns into its opposite. Why does that work?' },
+      { eq: '5 = 2x - 3', pics: 1, say: 'Drag a tile through the wall, or use the tray: open space adds, beside multiplies, underneath divides.' },
       { eq: 'x/2 + 3 = 5', pics: 1 },
       { eq: '2x + 3 = 11', say: 'When you divide, every tile on both sides gets divided. What if you make a zero first?' },
       { eq: '3x - 4 = 11' },
